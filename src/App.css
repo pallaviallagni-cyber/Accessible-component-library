@@ -1,0 +1,30 @@
+
+.app {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+}
+
+.app h1 {
+  text-align: center;
+  color: #1e293b;
+}
+
+.app p {
+  text-align: center;
+  color: #64748b;
+}
+
+.app section {
+  margin-top: 40px;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

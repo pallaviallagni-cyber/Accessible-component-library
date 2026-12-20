@@ -1,0 +1,47 @@
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.input-container label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.input-container input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.input-container input:focus-visible {
+  border-color: #2563eb;
+  outline: 3px solid #bfdbfe;
+  outline-offset: 2px;
+}
+
+.input-container input:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.input-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin: 0;
+}
+
+.input-helper {
+  color: #6b7280;
+  font-size: 13px;
+  margin: 0;
+}
