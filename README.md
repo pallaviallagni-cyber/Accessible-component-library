@@ -1,61 +1,16 @@
-
 # Accessible Component Library
 
-A reusable React component library built using React,
-TypeScript and Vite.
+**Live Demo:** https://accessible-component-library.onrender.com
 
-## Features
+A reusable and accessible React component library built with React, TypeScript, and Vite.
 
-- Reusable Button component
-- Accessible Input component
+**Features**
+- Accessible Button component
+- Input component with validation
 - Checkbox component
 - Badge component
 - Card component
 - Keyboard accessibility
-- Automated testing
-- Storybook documentation
-- TypeScript support
+- Automated tests
 
-## Installation
-
-```bash
-npm install your-package-name
-```
-
-## Usage
-
-```tsx
-import {
-  Button,
-  Input,
-  Checkbox,
-  Badge,
-  Card
-} from 'your-package-name'
-
-import 'your-package-name/style.css'
-
-function App() {
-  return (
-    <Card title="Welcome">
-      <Input label="Email" />
-      <Button>Submit</Button>
-      <Checkbox label="Accept terms" />
-      <Badge variant="success">Active</Badge>
-    </Card>
-  )
-}
-
-export default App
-```
-
-## Technologies
-
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Storybook
-- Vitest
-- Testing Library
-- axe-core
+**Tech Stack:** React, TypeScript, Vite, Storybook, Vitest
