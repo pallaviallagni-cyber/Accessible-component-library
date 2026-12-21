@@ -36,7 +36,6 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "accessible-component-library-v2": "file:accessible-component-library-v2-1.0.0.tgz",
     "lucide-react": "^1.94.0"
   },
   "devDependencies": {
