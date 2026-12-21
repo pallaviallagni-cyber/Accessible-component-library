@@ -7,9 +7,7 @@ import {
   Checkbox,
   Badge,
   Card,
-} from 'accessible-component-library-v2'
-
-import 'accessible-component-library-v2/style.css'
+} from './index'
 
 function App() {
   const [name, setName] = useState('')
@@ -17,16 +15,19 @@ function App() {
   const [accepted, setAccepted] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setSubmitted(true)
+  }
+
   return (
     <main style={{ maxWidth: 850, margin: '40px auto', padding: 20 }}>
       <h1>Accessible Component Library</h1>
-      <p>Testing installed npm package — Version 1.0.0</p>
+      <p>Component Library Demo — Version 1.0.0</p>
 
       <Card title="Button Components">
-        <Button variant="primary">Primary</Button>
-        {' '}
-        <Button variant="secondary">Secondary</Button>
-        {' '}
+        <Button variant="primary">Primary</Button>{' '}
+        <Button variant="secondary">Secondary</Button>{' '}
         <Button variant="danger">Danger</Button>
       </Card>
 
@@ -56,20 +57,14 @@ function App() {
       </Card>
 
       <Card title="Badge Components">
-        <Badge variant="success">Success</Badge>
-        {' '}
-        <Badge variant="warning">Pending</Badge>
-        {' '}
-        <Badge variant="danger">Error</Badge>
-        {' '}
+        <Badge variant="success">Success</Badge>{' '}
+        <Badge variant="warning">Pending</Badge>{' '}
+        <Badge variant="danger">Error</Badge>{' '}
         <Badge variant="info">Information</Badge>
       </Card>
 
       <Card title="Registration Form">
-        <form onSubmit={(event) => {
-          event.preventDefault()
-          setSubmitted(true)
-        }}>
+        <form onSubmit={handleSubmit}>
           <Input
             label="Your Name"
             value={name}

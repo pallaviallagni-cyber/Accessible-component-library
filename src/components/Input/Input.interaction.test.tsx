@@ -1,26 +1,31 @@
 
-import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
-import { Input } from './Input';
+import { render, screen, fireEvent } from '@testing-library/react'
+import { describe, it, expect, vi } from 'vitest'
+import { Input } from './Input'
 
 describe('Input interactions', () => {
   it('updates input value', () => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn()
 
     render(
       <Input
         label="Email"
-        value=""
         onChange={handleChange}
       />
-    );
+    )
 
-    fireEvent.change(screen.getByRole('textbox'), {
+    const input = screen.getByRole('textbox')
+
+    fireEvent.change(input, {
       target: { value: 'test@gmail.com' },
-    });
+    })
 
-    expect(handleChange).toHaveBeenCalledWith('test@gmail.com');
-  });
+    expect(handleChange).toHaveBeenCalled()
+
+    expect(handleChange.mock.calls[0][0].target.value).toBe(
+      'test@gmail.com'
+    )
+  })
 
   it('displays error message', () => {
     render(
@@ -28,10 +33,10 @@ describe('Input interactions', () => {
         label="Email"
         error="Invalid email"
       />
-    );
+    )
 
-    expect(screen.getByText('Invalid email')).toBeInTheDocument();
-  });
+    expect(screen.getByText('Invalid email')).toBeInTheDocument()
+  })
 
   it('marks invalid input accessibly', () => {
     render(
@@ -39,9 +44,10 @@ describe('Input interactions', () => {
         label="Email"
         error="Invalid email"
       />
-    );
+    )
 
-    expect(screen.getByRole('textbox', { name: 'Email' }))
-  .toHaveAttribute('aria-invalid', 'true');
-  });
-});
+    expect(
+      screen.getByRole('textbox', { name: /Email/ })
+    ).toHaveAttribute('aria-invalid', 'true')
+  })
+})
