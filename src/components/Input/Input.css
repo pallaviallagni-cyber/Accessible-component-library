@@ -1,47 +1,37 @@
 
-.input-container {
+.acl-input-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  width: 100%;
-  margin-bottom: 16px;
+  gap: 7px;
+  margin-bottom: 18px;
 }
 
-.input-container label {
+.acl-input-label {
+  color: #172033;
   font-size: 14px;
   font-weight: 600;
-  color: #1f2937;
 }
 
-.input-container input {
+.acl-input {
   width: 100%;
-  box-sizing: border-box;
-  padding: 10px 12px;
-  border: 1px solid #9ca3af;
-  border-radius: 6px;
-  font-size: 14px;
-  outline: none;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #172033;
 }
 
-.input-container input:focus-visible {
-  border-color: #2563eb;
-  outline: 3px solid #bfdbfe;
+.acl-input:focus-visible {
+  outline: 3px solid #93c5fd;
   outline-offset: 2px;
 }
 
-.input-container input:disabled {
-  background: #f3f4f6;
-  cursor: not-allowed;
+.acl-input[aria-invalid="true"] {
+  border-color: #dc2626;
 }
 
-.input-error {
-  color: #dc2626;
-  font-size: 13px;
+.acl-input-error {
   margin: 0;
-}
-
-.input-helper {
-  color: #6b7280;
+  color: #b91c1c;
   font-size: 13px;
-  margin: 0;
 }

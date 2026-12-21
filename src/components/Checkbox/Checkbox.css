@@ -1,0 +1,24 @@
+
+.acl-checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.acl-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.acl-checkbox:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.acl-checkbox-group label {
+  cursor: pointer;
+  font-size: 14px;
+}

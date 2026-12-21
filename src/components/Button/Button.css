@@ -1,93 +1,60 @@
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: none;
-  border-radius: 6px;
-  font-family: inherit;
-  font-weight: 600;
+
+.acl-button {
+  border: 1px solid transparent;
+  border-radius: 8px;
   cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    filter 0.2s ease,
-    box-shadow 0.2s ease;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
 }
 
-/* Button sizes */
-.btn-small {
-  padding: 8px 14px;
-  font-size: 13px;
-}
-
-.btn-medium {
-  padding: 12px 22px;
-  font-size: 15px;
-}
-
-.btn-large {
-  padding: 15px 28px;
-  font-size: 17px;
-}
-
-/* Button variants */
-.btn-primary {
-  background-color: #2563eb;
-  color: white;
-}
-
-.btn-secondary {
-  background-color: #6b7280;
-  color: white;
-}
-
-.btn-danger {
-  background-color: #dc2626;
-  color: white;
-}
-
-/* Hover */
-.btn:not(:disabled):hover {
-  filter: brightness(0.9);
-}
-
-/* Keyboard focus */
-.btn:focus-visible {
-  outline: 3px solid #93c5fd;
+.acl-button:focus-visible {
+  outline: 3px solid #2563eb;
   outline-offset: 3px;
 }
 
-/* Disabled */
-.btn:disabled {
-  background-color: #d1d5db;
-  color: #6b7280;
+.acl-button:disabled {
   cursor: not-allowed;
-  opacity: 0.7;
+  opacity: 0.55;
 }
 
-/* Loading spinner */
-.btn-spinner {
-  width: 14px;
-  height: 14px;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: btn-spin 0.7s linear infinite;
+.acl-button--small {
+  padding: 7px 12px;
+  font-size: 12px;
 }
 
-@keyframes btn-spin {
-  to {
-    transform: rotate(360deg);
-  }
+.acl-button--medium {
+  padding: 10px 18px;
+  font-size: 14px;
 }
 
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .btn {
-    transition: none;
-  }
+.acl-button--large {
+  padding: 14px 24px;
+  font-size: 16px;
+}
 
-  .btn-spinner {
-    animation-duration: 1.5s;
-  }
+.acl-button--primary {
+  background: #2563eb;
+  color: white;
+}
+
+.acl-button--primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.acl-button--secondary {
+  background: #e2e8f0;
+  color: #172033;
+}
+
+.acl-button--secondary:hover:not(:disabled) {
+  background: #cbd5e1;
+}
+
+.acl-button--danger {
+  background: #dc2626;
+  color: white;
+}
+
+.acl-button--danger:hover:not(:disabled) {
+  background: #b91c1c;
 }

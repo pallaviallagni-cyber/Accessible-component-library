@@ -1,27 +1,40 @@
-.input-container {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 15px 0;
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  color: #172033;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
-.input-container label {
-  font-weight: 600;
+* {
+  box-sizing: border-box;
 }
 
-.input-container input {
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 16px;
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
 }
 
-.input-container input:focus {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
+button,
+input {
+  font: inherit;
 }
 
-.input-container input:disabled {
-  background: #eee;
-  cursor: not-allowed;
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.library-container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.component-section {
+  margin-top: 32px;
 }

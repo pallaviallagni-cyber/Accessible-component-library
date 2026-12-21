@@ -15,7 +15,7 @@
       "version": "11.0.7"
     },
     "onboarding": {
-      "answer": "not-asked",
+      "answer": "yes",
       "version": "11.0.7"
     },
     "a11y": {
@@ -23,9 +23,9 @@
       "version": "11.0.7"
     },
     "ai": {
-      "answer": "yes",
+      "answer": "declined",
       "version": "11.0.7"
     }
   },
-  "checksum": "d471790258605dc34596c0c5a43a08e3b65431114e39ea1230ef279ea03f147b"
+  "checksum": "1750700f40cdcf33c36623439ec92d1144b060e77965cf12809fbb8f9c3a28aa"
 }

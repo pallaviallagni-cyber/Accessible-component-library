@@ -1,42 +1,53 @@
 
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import { describe, it, expect, vi, afterEach } from 'vitest';
-import { Button } from './Button';
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, it, expect, vi } from 'vitest'
+import { Button } from './Button'
 
-afterEach(() => {
-  cleanup();
-});
-
-describe('Button Component', () => {
-  it('renders button correctly', () => {
-    render(<Button>Click Me</Button>);
+describe('Button', () => {
+  it('renders button text', () => {
+    render(<Button>Click Me</Button>)
 
     expect(
       screen.getByRole('button', { name: 'Click Me' })
-    ).toBeInTheDocument();
-  });
+    ).toBeInTheDocument()
+  })
 
-  it('calls onClick when clicked', () => {
-    const handleClick = vi.fn();
+  it('calls onClick when clicked', async () => {
+    const user = userEvent.setup()
+    const handleClick = vi.fn()
+
+    render(<Button onClick={handleClick}>Save</Button>)
+
+    await user.click(screen.getByRole('button'))
+
+    expect(handleClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not allow clicking when disabled', async () => {
+    const user = userEvent.setup()
+    const handleClick = vi.fn()
 
     render(
-      <Button onClick={handleClick}>
-        Click Me
+      <Button disabled onClick={handleClick}>
+        Disabled
       </Button>
-    );
+    )
 
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Click Me' })
-    );
+    await user.click(
+      screen.getByRole('button', { name: 'Disabled' })
+    )
 
-    expect(handleClick).toHaveBeenCalledTimes(1);
-  });
+    expect(handleClick).not.toHaveBeenCalled()
+  })
 
-  it('disables the button', () => {
-    render(<Button disabled>Disabled Button</Button>);
+  it('shows loading state', () => {
+    render(<Button loading>Save</Button>)
 
-    expect(
-      screen.getByRole('button', { name: 'Disabled Button' })
-    ).toBeDisabled();
-  });
-});
+    expect(screen.getByRole('button')).toHaveTextContent(
+      'Loading...'
+    )
+
+    expect(screen.getByRole('button')).toBeDisabled()
+  })
+})

@@ -1,58 +1,42 @@
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Input } from './Input';
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Input } from './Input'
 
 const meta = {
   title: 'Components/Input',
   component: Input,
   tags: ['autodocs'],
-  argTypes: {
-    type: {
-      control: 'select',
-      options: ['text', 'email', 'password'],
-    },
-    disabled: {
-      control: 'boolean',
-    },
-  },
-} satisfies Meta<typeof Input>;
+} satisfies Meta<typeof Input>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 export const Text: Story = {
   args: {
-    id: 'text-input',
-    label: 'Full Name',
+    label: 'Full name',
     placeholder: 'Enter your name',
-    type: 'text',
   },
-};
+}
 
 export const Email: Story = {
   args: {
-    id: 'email-input',
-    label: 'Email Address',
-    placeholder: 'Enter your email',
+    label: 'Email address',
     type: 'email',
+    placeholder: 'example@email.com',
   },
-};
+}
 
-export const Password: Story = {
+export const Error: Story = {
   args: {
-    id: 'password-input',
-    label: 'Password',
-    placeholder: 'Enter your password',
-    type: 'password',
+    label: 'Email address',
+    error: 'Please enter a valid email address',
   },
-};
+}
 
-export const Disabled: Story = {
+export const Required: Story = {
   args: {
-    id: 'disabled-input',
-    label: 'Disabled Input',
-    placeholder: 'This field is disabled',
-    disabled: true,
+    label: 'Username',
+    required: true,
   },
-};
+}

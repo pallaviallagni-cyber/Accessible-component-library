@@ -1,44 +1,47 @@
-import type { ButtonHTMLAttributes } from 'react';
-import './Button.css';
+import './Button.css'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
+
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'danger'
+
+export type ButtonSize = 'small' | 'medium' | 'large'
 
 export interface ButtonProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className'> {
-  children: React.ReactNode;
-  variant?: 'primary' | 'secondary' | 'danger';
-  size?: 'small' | 'medium' | 'large';
-  loading?: boolean;
-  className?: string;
+  extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant
+  size?: ButtonSize
+  loading?: boolean
+  children: ReactNode
 }
 
 export function Button({
-  children,
   variant = 'primary',
   size = 'medium',
   loading = false,
   disabled = false,
-  type = 'button',
+  children,
   className = '',
-  ...rest
+  type = 'button',
+  ...props
 }: ButtonProps) {
-  const buttonClasses = [
-    'btn',
-    `btn-${variant}`,
-    `btn-${size}`,
+  const classes = [
+    'acl-button',
+    `acl-button--${variant}`,
+    `acl-button--${size}`,
     className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  ].filter(Boolean).join(' ')
 
   return (
     <button
-      {...rest}
+      {...props}
       type={type}
-      className={buttonClasses}
+      className={classes}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
     >
-      {loading && <span className="btn-spinner" aria-hidden="true" />}
-      {children}
+      {loading ? 'Loading...' : children}
     </button>
-  );
+  )
 }

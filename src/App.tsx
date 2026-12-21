@@ -1,58 +1,108 @@
 
-import { Button } from './components/Button/Button';
-import { Input } from './components/Input/Input';
-import './App.css';
+import { useState } from 'react'
+
+import {
+  Button,
+  Input,
+  Checkbox,
+  Badge,
+  Card,
+} from 'accessible-component-library-v2'
+
+import 'accessible-component-library-v2/style.css'
 
 function App() {
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [accepted, setAccepted] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+
   return (
-    <main className="app">
+    <main style={{ maxWidth: 850, margin: '40px auto', padding: 20 }}>
       <h1>Accessible Component Library</h1>
-      <p>Reusable React components with accessibility support.</p>
+      <p>Testing installed npm package — Version 1.0.0</p>
 
-      <section>
-        <h2>Button Components</h2>
-        <div className="button-group">
-          <Button variant="primary">Primary Button</Button>
-          <Button variant="secondary">Secondary Button</Button>
-          <Button variant="danger">Delete Button</Button>
-          <Button disabled>Disabled Button</Button>
-          <Button loading>Loading Button</Button>
-        </div>
-      </section>
+      <Card title="Button Components">
+        <Button variant="primary">Primary</Button>
+        {' '}
+        <Button variant="secondary">Secondary</Button>
+        {' '}
+        <Button variant="danger">Danger</Button>
+      </Card>
 
-      <section>
-        <h2>Input Components</h2>
-
+      <Card title="Input Components">
         <Input
-          id="email"
-          label="Email Address"
-          placeholder="Enter your email"
-          type="email"
-          required
-        />
-
-        <Input
-          id="fullname"
           label="Full Name"
-          placeholder="Enter your full name"
+          value={name}
+          placeholder="Enter your name"
+          onChange={(event) => setName(event.target.value)}
         />
 
         <Input
-          id="password"
-          label="Password"
-          placeholder="Enter your password"
-          type="password"
-        />
-
-        <Input
-          id="error-email"
-          label="Invalid Email"
+          label="Email Address"
+          type="email"
+          value={email}
           placeholder="Enter your email"
-          error="Please enter a valid email address"
+          onChange={(event) => setEmail(event.target.value)}
         />
-      </section>
+      </Card>
+
+      <Card title="Checkbox Component">
+        <Checkbox
+          label="I accept the terms and conditions"
+          checked={accepted}
+          onChange={(event) => setAccepted(event.target.checked)}
+        />
+      </Card>
+
+      <Card title="Badge Components">
+        <Badge variant="success">Success</Badge>
+        {' '}
+        <Badge variant="warning">Pending</Badge>
+        {' '}
+        <Badge variant="danger">Error</Badge>
+        {' '}
+        <Badge variant="info">Information</Badge>
+      </Card>
+
+      <Card title="Registration Form">
+        <form onSubmit={(event) => {
+          event.preventDefault()
+          setSubmitted(true)
+        }}>
+          <Input
+            label="Your Name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            required
+          />
+
+          <Input
+            label="Your Email"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            required
+          />
+
+          <Checkbox
+            label="I agree to register"
+            checked={accepted}
+            onChange={(event) => setAccepted(event.target.checked)}
+            required
+          />
+
+          <Button type="submit" disabled={!accepted}>
+            Register
+          </Button>
+        </form>
+
+        {submitted && (
+          <p role="status">Registration submitted successfully!</p>
+        )}
+      </Card>
     </main>
-  );
+  )
 }
 
-export default App;
+export default App

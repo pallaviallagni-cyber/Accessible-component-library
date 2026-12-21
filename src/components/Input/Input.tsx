@@ -1,70 +1,46 @@
 
-import { useId } from 'react';
-import './Input.css';
+import { useId } from 'react'
+import type { InputHTMLAttributes } from 'react'
+import './Input.css'
 
-export interface InputProps {
-  id?: string;
-  label?: string;
-  placeholder?: string;
-  type?: string;
-  value?: string;
-  onChange?: (value: string) => void;
-  disabled?: boolean;
-  required?: boolean;
-  error?: string;
-  helperText?: string;
-  name?: string;
+export interface InputProps
+  extends InputHTMLAttributes<HTMLInputElement> {
+  label: string
+  error?: string
 }
 
 export function Input({
-  id,
   label,
-  placeholder,
-  type = 'text',
-  value,
-  onChange,
-  disabled = false,
-  required = false,
   error,
-  helperText,
-  name,
+  id,
+  required,
+  ...props
 }: InputProps) {
-  const generatedId = useId();
-  const inputId = id ?? generatedId;
-  const descriptionId = `${inputId}-description`;
-
-  const description = error || helperText;
+  const generatedId = useId()
+  const inputId = id ?? generatedId
+  const errorId = `${inputId}-error`
 
   return (
-    <div className="input-container">
-      {label && (
-        <label htmlFor={inputId}>
-          {label}
-          {required && <span aria-hidden="true"> *</span>}
-        </label>
-      )}
+    <div className="acl-input-group">
+      <label className="acl-input-label" htmlFor={inputId}>
+        {label}
+        {required && <span aria-hidden="true"> *</span>}
+      </label>
 
       <input
+        {...props}
         id={inputId}
-        name={name}
-        type={type}
-        placeholder={placeholder}
-        value={value}
-        onChange={(event) => onChange?.(event.target.value)}
-        disabled={disabled}
         required={required}
         aria-invalid={error ? true : undefined}
-        aria-describedby={description ? descriptionId : undefined}
+        aria-describedby={error ? errorId : undefined}
+        className="acl-input"
       />
 
-      {description && (
-        <p
-          id={descriptionId}
-          className={error ? 'input-error' : 'input-helper'}
-        >
-          {description}
+      {error && (
+        <p id={errorId} className="acl-input-error">
+          {error}
         </p>
       )}
     </div>
-  );
+  )
 }

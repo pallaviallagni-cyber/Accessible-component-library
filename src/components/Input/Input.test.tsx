@@ -1,53 +1,46 @@
 
-import { render, cleanup } from '@testing-library/react';
-import { describe, it, expect, afterEach } from 'vitest';
-import { Input } from './Input';
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, it, expect } from 'vitest'
+import { Input } from './Input'
 
-afterEach(() => {
-  cleanup();
-});
+describe('Input', () => {
+  it('renders label', () => {
+    render(<Input label="Email" />)
 
-describe('Input Component', () => {
-  it('renders input correctly', () => {
-    const { getByRole } = render(
-      <Input
-        id="email"
-        label="Email Address"
-        placeholder="Enter email"
-        type="email"
-      />
-    );
+    expect(screen.getByLabelText('Email')).toBeInTheDocument()
+  })
 
-    expect(
-      getByRole('textbox', { name: 'Email Address' })
-    ).toBeInTheDocument();
-  });
+  it('accepts user input', async () => {
+    const user = userEvent.setup()
 
-  it('displays placeholder correctly', () => {
-    const { getByPlaceholderText } = render(
-      <Input
-        id="fullname"
-        label="Full Name"
-        placeholder="Enter your name"
-      />
-    );
+    render(<Input label="Name" />)
+
+    const input = screen.getByLabelText('Name')
+
+    await user.type(input, 'Pallavi')
+
+    expect(input).toHaveValue('Pallavi')
+  })
+
+  it('displays error message accessibly', () => {
+    render(
+      <Input label="Email" error="Invalid email address" />
+    )
 
     expect(
-      getByPlaceholderText('Enter your name')
-    ).toBeInTheDocument();
-  });
+      screen.getByText('Invalid email address')
+    ).toBeInTheDocument()
 
-  it('disables input when disabled prop is true', () => {
-    const { getByRole } = render(
-      <Input
-        id="disabled-email"
-        label="Email Address"
-        disabled
-      />
-    );
+    expect(screen.getByLabelText('Email')).toHaveAttribute(
+      'aria-invalid',
+      'true'
+    )
+  })
 
-    expect(
-      getByRole('textbox', { name: 'Email Address' })
-    ).toBeDisabled();
-  });
-});
+  it('supports required fields', () => {
+    render(<Input label="Username" required />)
+
+    expect(screen.getByLabelText(/Username/)).toBeRequired()
+  })
+})
